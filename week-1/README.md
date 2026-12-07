@@ -16,7 +16,7 @@
 | :-: | --- | :-: | --- | --- |
 | 01 | [**Customer Support Assistant**](01-customer-support/) | Easy | Gemini SDK | `POST /support/reply` |
 | 02 | [**Interview Feedback System**](02-interview-evaluator/) | Easy–Medium | LangChain | `POST /interview/evaluate` |
-| 03 | Career Research Assistant | Medium | Tavily search agent | `POST /career/analyze` |
+| 03 | [**Career Research Assistant**](03-career-research/) | Medium | Tavily search agent | `POST /career/analyze` |
 | 04 | University Helpdesk Agent | Medium | Custom tool | `POST /helpdesk/chat` |
 | 05 | Smart Expense Assistant | Medium–Hard | Multiple custom tools | `POST /expenses/chat` |
 | 06 | Shopping Advisor | Hard | Internal + external tools | `POST /shopping/chat` |
@@ -68,6 +68,22 @@ Score, verdict, strengths, gaps, an improved answer and one follow-up question.
 - **Bonus:** optional `referenceAnswer` to grade against
 
 [Read more →](02-interview-evaluator/)
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top">
+
+### 03 · Career Research Agent
+
+A LangChain agent that searches the web with Tavily, compares current job requirements with the student's skills and builds a week-by-week roadmap.
+
+- Live trace in the server terminal: every model step, search query, result count and timing
+- Every link in the answer is checked in code against what the search returned; invented links are removed
+- Search failure is disclosed honestly instead of guessed around
+- **Bonus:** `weeksAvailable` (1–52) sets the roadmap length · [🎬 demo video](03-career-research/media/demo.mp4)
+
+[Read more →](03-career-research/)
 
 </td>
 </tr>

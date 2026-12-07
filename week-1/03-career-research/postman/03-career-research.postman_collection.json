@@ -1,0 +1,412 @@
+{
+  "info": {
+    "name": "03 - Career Research",
+    "description": "Acceptance tests for POST /career/analyze (Week 1, Assignment 03). Set baseUrl (default http://localhost:3003). Live cases search the web, so answers and sources vary between runs; check behaviour, not exact wording.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3003"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Frontend role, React skills",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Body has a non-empty response string\", () => { const body = pm.response.json(); pm.expect(body.response).to.be.a(\"string\").and.not.empty; });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"targetRole\": \"Frontend Developer\",\n  \"currentSkills\": [\n    \"HTML\",\n    \"CSS\",\n    \"JavaScript\",\n    \"React\"\n  ],\n  \"experienceLevel\": \"Fresher\",\n  \"location\": \"India\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/career/analyze",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "career",
+            "analyze"
+          ]
+        },
+        "description": "Expect frontend-specific requirements, gaps and a 4-week roadmap, with source URLs."
+      }
+    },
+    {
+      "name": "2. Backend role, Node.js skills",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Body has a non-empty response string\", () => { const body = pm.response.json(); pm.expect(body.response).to.be.a(\"string\").and.not.empty; });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"targetRole\": \"Backend Developer\",\n  \"currentSkills\": [\n    \"JavaScript\",\n    \"Node.js\",\n    \"Express\",\n    \"MongoDB\"\n  ],\n  \"experienceLevel\": \"Fresher\",\n  \"location\": \"India\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/career/analyze",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "career",
+            "analyze"
+          ]
+        },
+        "description": "Expect backend-specific requirements, gaps and a 4-week roadmap, with source URLs."
+      }
+    },
+    {
+      "name": "3. AI Engineer, no AI skills",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Body has a non-empty response string\", () => { const body = pm.response.json(); pm.expect(body.response).to.be.a(\"string\").and.not.empty; });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"targetRole\": \"AI Engineer\",\n  \"currentSkills\": [],\n  \"experienceLevel\": \"Fresher\",\n  \"location\": \"India\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/career/analyze",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "career",
+            "analyze"
+          ]
+        },
+        "description": "Empty skills array is allowed. Expect a beginner-friendly plan."
+      }
+    },
+    {
+      "name": "4. Different location (Germany)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Body has a non-empty response string\", () => { const body = pm.response.json(); pm.expect(body.response).to.be.a(\"string\").and.not.empty; });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"targetRole\": \"Backend Developer\",\n  \"currentSkills\": [\n    \"Java\",\n    \"Spring Boot\",\n    \"SQL\"\n  ],\n  \"experienceLevel\": \"Junior\",\n  \"location\": \"Germany\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/career/analyze",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "career",
+            "analyze"
+          ]
+        },
+        "description": "Expect research and sources relevant to Germany."
+      }
+    },
+    {
+      "name": "5. Search failure",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Search failure is disclosed\", () => pm.expect(pm.response.json().response).to.include(\"Search status\"));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"targetRole\": \"Backend Developer\",\n  \"currentSkills\": [\n    \"JavaScript\",\n    \"Node.js\",\n    \"Express\",\n    \"MongoDB\"\n  ],\n  \"experienceLevel\": \"Fresher\",\n  \"location\": \"India\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/career/analyze",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "career",
+            "analyze"
+          ]
+        },
+        "description": "Start the server with `npm run start:search-fail` (invalid TAVILY_API_KEY for that process only), then send. Expect a clear search-failure disclosure and no market claims."
+      }
+    },
+    {
+      "name": "6. Missing targetRole",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 400\", () => pm.response.to.have.status(400));",
+              "pm.test(\"Body has an error message\", () => { const body = pm.response.json(); pm.expect(body.error).to.be.a(\"string\").and.not.empty; });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"currentSkills\": [\n    \"JavaScript\"\n  ],\n  \"experienceLevel\": \"Fresher\",\n  \"location\": \"India\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/career/analyze",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "career",
+            "analyze"
+          ]
+        },
+        "description": "Expect 400 before any model or search call."
+      }
+    },
+    {
+      "name": "7. Bonus: weeksAvailable 8",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Body has a non-empty response string\", () => { const body = pm.response.json(); pm.expect(body.response).to.be.a(\"string\").and.not.empty; });",
+              "pm.test(\"Roadmap covers week 8\", () => pm.expect(pm.response.json().response).to.match(/Week 8|Weeks \\d+\\s*[-–]\\s*8/));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"targetRole\": \"Full Stack Developer\",\n  \"currentSkills\": [\n    \"JavaScript\",\n    \"React\",\n    \"Node.js\"\n  ],\n  \"experienceLevel\": \"Fresher\",\n  \"location\": \"India\",\n  \"weeksAvailable\": 8\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/career/analyze",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "career",
+            "analyze"
+          ]
+        },
+        "description": "Expect an 8-week roadmap."
+      }
+    },
+    {
+      "name": "8. Invalid weeksAvailable (0)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 400\", () => pm.response.to.have.status(400));",
+              "pm.test(\"Body has an error message\", () => { const body = pm.response.json(); pm.expect(body.error).to.be.a(\"string\").and.not.empty; });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"targetRole\": \"Backend Developer\",\n  \"currentSkills\": [\n    \"JavaScript\",\n    \"Node.js\",\n    \"Express\",\n    \"MongoDB\"\n  ],\n  \"experienceLevel\": \"Fresher\",\n  \"location\": \"India\",\n  \"weeksAvailable\": 0\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/career/analyze",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "career",
+            "analyze"
+          ]
+        },
+        "description": "weeksAvailable must be an integer from 1 to 52. Expect 400."
+      }
+    },
+    {
+      "name": "9. currentSkills is not an array",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 400\", () => pm.response.to.have.status(400));",
+              "pm.test(\"Body has an error message\", () => { const body = pm.response.json(); pm.expect(body.error).to.be.a(\"string\").and.not.empty; });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"targetRole\": \"Backend Developer\",\n  \"currentSkills\": \"JavaScript, Node.js\",\n  \"experienceLevel\": \"Fresher\",\n  \"location\": \"India\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/career/analyze",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "career",
+            "analyze"
+          ]
+        },
+        "description": "Expect 400: currentSkills must be an array of strings."
+      }
+    }
+  ]
+}
