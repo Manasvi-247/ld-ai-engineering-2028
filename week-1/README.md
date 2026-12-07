@@ -17,7 +17,7 @@
 | 01 | [**Customer Support Assistant**](01-customer-support/) | Easy | Gemini SDK | `POST /support/reply` |
 | 02 | [**Interview Feedback System**](02-interview-evaluator/) | Easy–Medium | LangChain | `POST /interview/evaluate` |
 | 03 | [**Career Research Assistant**](03-career-research/) | Medium | Tavily search agent | `POST /career/analyze` |
-| 04 | University Helpdesk Agent | Medium | Custom tool | `POST /helpdesk/chat` |
+| 04 | [**University Helpdesk Agent**](04-university-helpdesk/) | Medium | Custom tool | `POST /helpdesk/chat` |
 | 05 | Smart Expense Assistant | Medium–Hard | Multiple custom tools | `POST /expenses/chat` |
 | 06 | Shopping Advisor | Hard | Internal + external tools | `POST /shopping/chat` |
 
@@ -84,6 +84,21 @@ A LangChain agent that searches the web with Tavily, compares current job requir
 - **Bonus:** `weeksAvailable` (1–52) sets the roadmap length · [🎬 demo video](03-career-research/media/demo.mp4)
 
 [Read more →](03-career-research/)
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top">
+
+### 04 · University Helpdesk Agent
+
+An agent with one custom tool, `get_university_information` (Zod schema), that answers policy questions only from the university's records.
+
+- Policies never appear in the prompt; every answer is backed by a logged tool call
+- Aliases are matched in code ("exams" → examination), and unknown topics such as hostel Wi-Fi return "not available"
+- "Eligible to apply", never "guaranteed"; injection attempts don't change the facts · [🎬 demo video](04-university-helpdesk/media/demo.mp4)
+
+[Read more →](04-university-helpdesk/)
 
 </td>
 </tr>
