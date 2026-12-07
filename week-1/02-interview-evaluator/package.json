@@ -1,0 +1,27 @@
+{
+  "name": "w1-02-interview-evaluator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI interview feedback API: scores a candidate's technical answer with a Gemini model via LangChain.",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "test": "node --test \"test/**/*.test.js\""
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "@langchain/core": "^1.5.2",
+    "@langchain/google": "^0.2.18",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "langchain": "^1.6.10"
+  },
+  "devDependencies": {
+    "supertest": "^7.3.2"
+  }
+}
