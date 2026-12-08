@@ -18,7 +18,7 @@
 | 02 | [**Interview Feedback System**](02-interview-evaluator/) | Easy–Medium | LangChain | `POST /interview/evaluate` |
 | 03 | [**Career Research Assistant**](03-career-research/) | Medium | Tavily search agent | `POST /career/analyze` |
 | 04 | [**University Helpdesk Agent**](04-university-helpdesk/) | Medium | Custom tool | `POST /helpdesk/chat` |
-| 05 | Smart Expense Assistant | Medium–Hard | Multiple custom tools | `POST /expenses/chat` |
+| 05 | [**Smart Expense Assistant**](05-expense-assistant/) | Medium–Hard | Multiple custom tools | `POST /expenses/chat` |
 | 06 | Shopping Advisor | Hard | Internal + external tools | `POST /shopping/chat` |
 
 ## How the week builds up
@@ -99,6 +99,21 @@ An agent with one custom tool, `get_university_information` (Zod schema), that a
 - "Eligible to apply", never "guaranteed"; injection attempts don't change the facts · [🎬 demo video](04-university-helpdesk/media/demo.mp4)
 
 [Read more →](04-university-helpdesk/)
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top">
+
+### 05 · Smart Expense Assistant
+
+One agent with four calculation tools (total, by category, breakdown, budget status). All the arithmetic is done in JavaScript, never by the model.
+
+- Every INR figure in an answer is checked in code against this request's tool results
+- "Can I spend another INR 8,000?" is answered from `get_budget_status`: over by INR 1,500
+- **Bonus:** `add_expense` only proposes a change; a separate `confirmExpense` request applies it in code, once · [🎬 demo video](05-expense-assistant/media/demo.mp4)
+
+[Read more →](05-expense-assistant/)
 
 </td>
 </tr>

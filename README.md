@@ -25,7 +25,7 @@
 | 02 | [**Interview Feedback System**](week-1/02-interview-evaluator/) | Scores a technical interview answer and explains how to improve it | LangChain |
 | 03 | [**Career Research Assistant**](week-1/03-career-research/) | Researches live job requirements and builds a 4-week roadmap | Tavily search agent |
 | 04 | [**University Helpdesk Agent**](week-1/04-university-helpdesk/) | Answers policy questions through a custom lookup tool | Custom tool |
-| 05 | Smart Expense Assistant | Answers spending questions with deterministic calculation tools | Multiple tools |
+| 05 | [**Smart Expense Assistant**](week-1/05-expense-assistant/) | Answers spending questions with deterministic calculation tools | Multiple tools |
 | 06 | Shopping Advisor | Combines store catalogue tools with web price research | Internal + external tools |
 
 > [!TIP]
@@ -80,7 +80,8 @@ npm test                            # offline automated tests, no API key needed
     │   └── screenshots/          # terminal captures of the live run
     ├── 02-interview-evaluator/   # same structure
     ├── 03-career-research/       # same structure + media/demo.mp4
-    └── 04-university-helpdesk/   # same structure + media/demo.mp4
+    ├── 04-university-helpdesk/   # same structure + media/demo.mp4
+    └── 05-expense-assistant/     # same structure + media/demo.mp4
 ```
 
 <details>

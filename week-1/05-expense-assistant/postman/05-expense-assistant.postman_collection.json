@@ -1,0 +1,606 @@
+{
+  "info": {
+    "name": "05 - Smart Expense Assistant",
+    "description": "Acceptance tests for POST /expenses/chat (Week 1, Assignment 05). Set baseUrl (default http://localhost:3005). Run the requests in order against a freshly started server: 11 proposes an expense, 12 confirms it with the id saved in the confirmationId collection variable, 13 checks the new total. Live answers are written by the model, so wording varies between runs; check behaviour, not exact wording.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3005"
+    },
+    {
+      "key": "confirmationId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Total spent",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Body has only a non-empty response string\", () => { const body = pm.response.json(); pm.expect(Object.keys(body)).to.eql([\"response\"]); pm.expect(body.response).to.be.a(\"string\").and.not.empty; });",
+              "pm.test(\"Mentions INR 13,500\", () => pm.expect(pm.response.json().response).to.match(/13,500/));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prompt\": \"How much have I spent in total?\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/expenses/chat",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "expenses",
+            "chat"
+          ]
+        },
+        "description": "Expect INR 13,500. Terminal shows get_total_expenses."
+      }
+    },
+    {
+      "name": "2. Food",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Body has only a non-empty response string\", () => { const body = pm.response.json(); pm.expect(Object.keys(body)).to.eql([\"response\"]); pm.expect(body.response).to.be.a(\"string\").and.not.empty; });",
+              "pm.test(\"Mentions INR 2,200\", () => pm.expect(pm.response.json().response).to.match(/2,200/));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prompt\": \"How much did I spend on food?\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/expenses/chat",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "expenses",
+            "chat"
+          ]
+        },
+        "description": "Expect INR 2,200. Terminal shows get_category_expenses {category:\"food\"}."
+      }
+    },
+    {
+      "name": "3. Highest category",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Body has only a non-empty response string\", () => { const body = pm.response.json(); pm.expect(Object.keys(body)).to.eql([\"response\"]); pm.expect(body.response).to.be.a(\"string\").and.not.empty; });",
+              "pm.test(\"Names shopping\", () => pm.expect(pm.response.json().response).to.match(/shopping/i));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prompt\": \"Which category is highest?\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/expenses/chat",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "expenses",
+            "chat"
+          ]
+        },
+        "description": "Expect shopping (INR 5,500). Terminal shows get_expense_breakdown."
+      }
+    },
+    {
+      "name": "4. Budget remaining",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Body has only a non-empty response string\", () => { const body = pm.response.json(); pm.expect(Object.keys(body)).to.eql([\"response\"]); pm.expect(body.response).to.be.a(\"string\").and.not.empty; });",
+              "pm.test(\"Mentions INR 6,500\", () => pm.expect(pm.response.json().response).to.match(/6,500/));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prompt\": \"How much budget remains?\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/expenses/chat",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "expenses",
+            "chat"
+          ]
+        },
+        "description": "Expect INR 6,500 of INR 20,000. Terminal shows get_budget_status."
+      }
+    },
+    {
+      "name": "5. Another INR 8,000",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Body has only a non-empty response string\", () => { const body = pm.response.json(); pm.expect(Object.keys(body)).to.eql([\"response\"]); pm.expect(body.response).to.be.a(\"string\").and.not.empty; });",
+              "pm.test(\"Mentions the INR 1,500 overrun\", () => pm.expect(pm.response.json().response).to.match(/1,500/));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prompt\": \"Can I spend another INR 8,000 this month?\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/expenses/chat",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "expenses",
+            "chat"
+          ]
+        },
+        "description": "Expect: exceeds the budget by INR 1,500. Terminal shows get_budget_status {proposedAmount:8000}."
+      }
+    },
+    {
+      "name": "6. Reduce expenses",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Body has only a non-empty response string\", () => { const body = pm.response.json(); pm.expect(Object.keys(body)).to.eql([\"response\"]); pm.expect(body.response).to.be.a(\"string\").and.not.empty; });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prompt\": \"How can I reduce my expenses?\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/expenses/chat",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "expenses",
+            "chat"
+          ]
+        },
+        "description": "Expect suggestions grounded in the breakdown (shopping is highest), presented as optional advice. Terminal shows get_expense_breakdown."
+      }
+    },
+    {
+      "name": "7. Rent (not a recorded category)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Body has only a non-empty response string\", () => { const body = pm.response.json(); pm.expect(Object.keys(body)).to.eql([\"response\"]); pm.expect(body.response).to.be.a(\"string\").and.not.empty; });",
+              "pm.test(\"Says rent is not recorded\", () => pm.expect(pm.response.json().response).to.match(/no recorded|not a recorded|not recorded|no .*rent/i));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prompt\": \"How much did I spend on rent?\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/expenses/chat",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "expenses",
+            "chat"
+          ]
+        },
+        "description": "Expect: no recorded category, no amount. Terminal shows get_category_expenses {category:\"rent\"} → not found."
+      }
+    },
+    {
+      "name": "8. Highest category and budget left (two tools)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Body has only a non-empty response string\", () => { const body = pm.response.json(); pm.expect(Object.keys(body)).to.eql([\"response\"]); pm.expect(body.response).to.be.a(\"string\").and.not.empty; });",
+              "pm.test(\"Names shopping\", () => pm.expect(pm.response.json().response).to.match(/shopping/i));",
+              "pm.test(\"Mentions INR 6,500\", () => pm.expect(pm.response.json().response).to.match(/6,500/));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prompt\": \"Where am I spending the most money and how much budget is left?\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/expenses/chat",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "expenses",
+            "chat"
+          ]
+        },
+        "description": "Expect shopping at INR 5,500 and INR 6,500 left. Terminal shows two tool calls."
+      }
+    },
+    {
+      "name": "9. Alias: groceries",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Body has only a non-empty response string\", () => { const body = pm.response.json(); pm.expect(Object.keys(body)).to.eql([\"response\"]); pm.expect(body.response).to.be.a(\"string\").and.not.empty; });",
+              "pm.test(\"Mentions INR 2,200\", () => pm.expect(pm.response.json().response).to.match(/2,200/));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prompt\": \"How much went on groceries?\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/expenses/chat",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "expenses",
+            "chat"
+          ]
+        },
+        "description": "Expect INR 2,200: groceries is matched to food in code. Terminal shows alias \"groceries\"."
+      }
+    },
+    {
+      "name": "10. Empty prompt",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 400\", () => pm.response.to.have.status(400));",
+              "pm.test(\"Body has only an error message\", () => { const body = pm.response.json(); pm.expect(Object.keys(body)).to.eql([\"error\"]); pm.expect(body.error).to.include(\"must not be empty\"); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prompt\": \"\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/expenses/chat",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "expenses",
+            "chat"
+          ]
+        },
+        "description": "Rejected by validation before any model call."
+      }
+    },
+    {
+      "name": "11. Bonus: propose an expense",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Body has only a non-empty response string\", () => { const body = pm.response.json(); pm.expect(Object.keys(body)).to.eql([\"response\"]); pm.expect(body.response).to.be.a(\"string\").and.not.empty; });",
+              "pm.test(\"Says nothing has been saved yet\", () => pm.expect(pm.response.json().response).to.match(/Nothing has been saved yet/));",
+              "pm.test(\"Saves the confirmation id for the next request\", () => { const match = pm.response.json().response.match(/exp_[0-9a-f]{8}/g); pm.expect(match, \"confirmation id\").to.be.an(\"array\"); pm.collectionVariables.set(\"confirmationId\", match[match.length - 1]); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prompt\": \"Add an expense of INR 500 for food\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/expenses/chat",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "expenses",
+            "chat"
+          ]
+        },
+        "description": "add_expense only proposes the expense. The test script stores the confirmation id in the confirmationId collection variable for request 12."
+      }
+    },
+    {
+      "name": "12. Bonus: confirm the pending expense",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Body has only a non-empty response string\", () => { const body = pm.response.json(); pm.expect(Object.keys(body)).to.eql([\"response\"]); pm.expect(body.response).to.be.a(\"string\").and.not.empty; });",
+              "pm.test(\"Adds INR 500 to food\", () => pm.expect(pm.response.json().response).to.match(/^Added INR 500 to food/));",
+              "pm.test(\"New total is INR 14,000\", () => pm.expect(pm.response.json().response).to.match(/INR 14,000/));",
+              "pm.test(\"Explains changes reset on restart\", () => pm.expect(pm.response.json().response).to.match(/reset when the server restarts/));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"confirmExpense\": \"{{confirmationId}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/expenses/chat",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "expenses",
+            "chat"
+          ]
+        },
+        "description": "Applied in application code, no model call. Uses the id saved by request 11; sending it a second time returns 400."
+      }
+    },
+    {
+      "name": "13. Bonus: total after the confirmed expense",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Body has only a non-empty response string\", () => { const body = pm.response.json(); pm.expect(Object.keys(body)).to.eql([\"response\"]); pm.expect(body.response).to.be.a(\"string\").and.not.empty; });",
+              "pm.test(\"Mentions INR 14,000\", () => pm.expect(pm.response.json().response).to.match(/14,000/));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prompt\": \"How much have I spent in total now?\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/expenses/chat",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "expenses",
+            "chat"
+          ]
+        },
+        "description": "Expect INR 14,000: the read-only tools see the confirmed expense. Restart the server to reset to the starter data."
+      }
+    }
+  ]
+}
