@@ -26,7 +26,7 @@
 | 03 | [**Career Research Assistant**](week-1/03-career-research/) | Researches live job requirements and builds a 4-week roadmap | Tavily search agent |
 | 04 | [**University Helpdesk Agent**](week-1/04-university-helpdesk/) | Answers policy questions through a custom lookup tool | Custom tool |
 | 05 | [**Smart Expense Assistant**](week-1/05-expense-assistant/) | Answers spending questions with deterministic calculation tools | Multiple tools |
-| 06 | Shopping Advisor | Combines store catalogue tools with web price research | Internal + external tools |
+| 06 | [**Shopping Advisor**](week-1/06-shopping-advisor/) | Combines store catalogue tools with web price research | Internal + external tools |
 
 > [!TIP]
 > Every assignment folder has a `screenshots/` directory with terminal captures of a live run, and its README links each test case to the matching screenshot. From assignment 03 onward, `media/demo.mp4` is a screen recording of the whole live test run.
@@ -81,7 +81,8 @@ npm test                            # offline automated tests, no API key needed
     ├── 02-interview-evaluator/   # same structure
     ├── 03-career-research/       # same structure + media/demo.mp4
     ├── 04-university-helpdesk/   # same structure + media/demo.mp4
-    └── 05-expense-assistant/     # same structure + media/demo.mp4
+    ├── 05-expense-assistant/     # same structure + media/demo.mp4
+    └── 06-shopping-advisor/      # same structure + media/demo.mp4
 ```
 
 <details>

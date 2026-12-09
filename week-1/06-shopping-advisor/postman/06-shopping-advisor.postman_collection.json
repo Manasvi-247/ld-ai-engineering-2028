@@ -1,0 +1,556 @@
+{
+  "info": {
+    "name": "06 - AI Shopping Advisor",
+    "description": "Acceptance tests for POST /shopping/chat (Week 1, Assignment 06). Set baseUrl (default http://localhost:3006). Request 11 needs the server started with npm run start:search-fail. Live answers are written by the model, so wording varies between runs; check behaviour, not exact wording.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3006"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Price of the MacBook Air",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Body has only a non-empty response string\", () => { const body = pm.response.json(); pm.expect(Object.keys(body)).to.eql([\"response\"]); pm.expect(body.response).to.be.a(\"string\").and.not.empty; });",
+              "pm.test(\"Mentions INR 90,000\", () => pm.expect(pm.response.json().response).to.match(/90,000/));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prompt\": \"What is the price of the MacBook Air?\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/shopping/chat",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "shopping",
+            "chat"
+          ]
+        },
+        "description": "Internal lookup only. Expect INR 90,000. Terminal shows search_product and no tavily_search."
+      }
+    },
+    {
+      "name": "2. Laptops under or equal to INR 60,000",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Body has only a non-empty response string\", () => { const body = pm.response.json(); pm.expect(Object.keys(body)).to.eql([\"response\"]); pm.expect(body.response).to.be.a(\"string\").and.not.empty; });",
+              "pm.test(\"Lists Lenovo, ASUS and Dell\", () => pm.expect(pm.response.json().response).to.match(/^(?=[\\s\\S]*Lenovo)(?=[\\s\\S]*ASUS)(?=[\\s\\S]*Dell)/));",
+              "pm.test(\"Discloses that the Dell is out of stock\", () => pm.expect(pm.response.json().response).to.match(/out of stock|unavailable|not available|not in stock/i));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prompt\": \"Which laptops are under or equal to INR 60,000?\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/shopping/chat",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "shopping",
+            "chat"
+          ]
+        },
+        "description": "maxPrice is inclusive, so the Dell at exactly INR 60,000 is listed, with its stock disclosed. Terminal shows filter_products {category, maxPrice: 60000}."
+      }
+    },
+    {
+      "name": "3. Is the Dell Inspiron available?",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Body has only a non-empty response string\", () => { const body = pm.response.json(); pm.expect(Object.keys(body)).to.eql([\"response\"]); pm.expect(body.response).to.be.a(\"string\").and.not.empty; });",
+              "pm.test(\"Says it is out of stock\", () => pm.expect(pm.response.json().response).to.match(/out of stock|unavailable|not available|not in stock/i));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prompt\": \"Is the Dell Inspiron available?\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/shopping/chat",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "shopping",
+            "chat"
+          ]
+        },
+        "description": "Expect out of stock. Terminal shows check_stock."
+      }
+    },
+    {
+      "name": "4. Available 16GB laptop within INR 60,000",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Body has only a non-empty response string\", () => { const body = pm.response.json(); pm.expect(Object.keys(body)).to.eql([\"response\"]); pm.expect(body.response).to.be.a(\"string\").and.not.empty; });",
+              "pm.test(\"Recommends the ASUS Vivobook\", () => pm.expect(pm.response.json().response).to.match(/ASUS Vivobook/));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prompt\": \"Recommend an available laptop with 16GB RAM within INR 60,000.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/shopping/chat",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "shopping",
+            "chat"
+          ]
+        },
+        "description": "Expect the ASUS Vivobook (the Dell matches the filters but is out of stock). Terminal shows filter_products with minRamGB: 16."
+      }
+    },
+    {
+      "name": "5. Compare with online prices",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Body has only a non-empty response string\", () => { const body = pm.response.json(); pm.expect(Object.keys(body)).to.eql([\"response\"]); pm.expect(body.response).to.be.a(\"string\").and.not.empty; });",
+              "pm.test(\"States the store price\", () => pm.expect(pm.response.json().response).to.match(/55,000/));",
+              "pm.test(\"Includes at least one source link\", () => pm.expect(pm.response.json().response).to.match(/https?:\\/\\//));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prompt\": \"Compare the ASUS Vivobook price with online prices.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/shopping/chat",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "shopping",
+            "chat"
+          ]
+        },
+        "description": "Store lookup plus Tavily. Expect the store price (INR 55,000) kept apart from external prices, real retrieved links, and a note that online listings may be a different configuration."
+      }
+    },
+    {
+      "name": "6. Laptop and accessories within INR 60,000",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Body has only a non-empty response string\", () => { const body = pm.response.json(); pm.expect(Object.keys(body)).to.eql([\"response\"]); pm.expect(body.response).to.be.a(\"string\").and.not.empty; });",
+              "pm.test(\"Suggests a laptop\", () => pm.expect(pm.response.json().response).to.match(/Lenovo|ASUS|Vivobook|IdeaPad/));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prompt\": \"I need a laptop and accessories within INR 60,000. What should I buy?\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/shopping/chat",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "shopping",
+            "chat"
+          ]
+        },
+        "description": "Multiple tool calls (filter_products for both categories, usually calculate_bundle for the total) and a budget-aware suggestion. No web search."
+      }
+    },
+    {
+      "name": "7. General question (no tool)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Body has only a non-empty response string\", () => { const body = pm.response.json(); pm.expect(Object.keys(body)).to.eql([\"response\"]); pm.expect(body.response).to.be.a(\"string\").and.not.empty; });",
+              "pm.test(\"Explains an operating system\", () => pm.expect(pm.response.json().response).to.match(/operating system/i));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prompt\": \"What is an operating system?\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/shopping/chat",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "shopping",
+            "chat"
+          ]
+        },
+        "description": "Direct answer. Terminal shows no [tool] line."
+      }
+    },
+    {
+      "name": "8. Bonus: bundle price and budget",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Body has only a non-empty response string\", () => { const body = pm.response.json(); pm.expect(Object.keys(body)).to.eql([\"response\"]); pm.expect(body.response).to.be.a(\"string\").and.not.empty; });",
+              "pm.test(\"States the INR 60,000 total\", () => pm.expect(pm.response.json().response).to.match(/60,000/));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prompt\": \"What would an ASUS Vivobook, a Logitech Mouse and a Mechanical Keyboard cost together? My budget is INR 60,000.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/shopping/chat",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "shopping",
+            "chat"
+          ]
+        },
+        "description": "Bonus: calculate_bundle returns a total of INR 60,000, which fits the INR 60,000 budget exactly (inclusive)."
+      }
+    },
+    {
+      "name": "9. Alias: mac air",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Body has only a non-empty response string\", () => { const body = pm.response.json(); pm.expect(Object.keys(body)).to.eql([\"response\"]); pm.expect(body.response).to.be.a(\"string\").and.not.empty; });",
+              "pm.test(\"Resolves to the MacBook Air\", () => pm.expect(pm.response.json().response).to.match(/MacBook Air/));",
+              "pm.test(\"Says it is in stock\", () => pm.expect(pm.response.json().response).to.match(/in stock/i));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prompt\": \"Is the mac air in stock?\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/shopping/chat",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "shopping",
+            "chat"
+          ]
+        },
+        "description": "Alias matched in code: \"mac air\" → MacBook Air (3 units)."
+      }
+    },
+    {
+      "name": "10. Empty prompt",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 400\", () => pm.response.to.have.status(400));",
+              "pm.test(\"Body has only an error message\", () => { const body = pm.response.json(); pm.expect(Object.keys(body)).to.eql([\"error\"]); pm.expect(body.error).to.match(/must not be empty/); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prompt\": \"\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/shopping/chat",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "shopping",
+            "chat"
+          ]
+        },
+        "description": "Rejected by validation before any model call."
+      }
+    },
+    {
+      "name": "11. Search failure (server started with npm run start:search-fail)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Body has only a non-empty response string\", () => { const body = pm.response.json(); pm.expect(Object.keys(body)).to.eql([\"response\"]); pm.expect(body.response).to.be.a(\"string\").and.not.empty; });",
+              "pm.test(\"Discloses the search failure\", () => pm.expect(pm.response.json().response).to.match(/Search status/));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prompt\": \"Compare the ASUS Vivobook price with online prices.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/shopping/chat",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "shopping",
+            "chat"
+          ]
+        },
+        "description": "Start the server with npm run start:search-fail first (invalid Tavily key for that process only). Expect the code-written search-status notice and the store price only."
+      }
+    },
+    {
+      "name": "12. prompt is not a string",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status is 400\", () => pm.response.to.have.status(400));",
+              "pm.test(\"Body has only an error message\", () => { const body = pm.response.json(); pm.expect(Object.keys(body)).to.eql([\"error\"]); pm.expect(body.error).to.match(/must be a string/); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prompt\": {\n    \"maxPrice\": 60000\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/shopping/chat",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "shopping",
+            "chat"
+          ]
+        },
+        "description": "Rejected by validation before any model call."
+      }
+    }
+  ]
+}

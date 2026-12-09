@@ -1,0 +1,31 @@
+{
+  "name": "w1-06-shopping-advisor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI shopping advisor API: one LangChain agent answers store questions with custom catalogue tools (lookup, filter, stock, bundle price) computed in JavaScript, and compares with online prices through Tavily only when asked.",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "start:search-fail": "TAVILY_API_KEY=invalid-tavily-key node src/index.js",
+    "try:tools": "node scripts/tryTools.js",
+    "test": "node --test \"test/**/*.test.js\""
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "@langchain/core": "^1.5.2",
+    "@langchain/google": "^0.2.18",
+    "@langchain/tavily": "^1.2.1",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "langchain": "^1.6.10",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "supertest": "^7.3.2"
+  }
+}

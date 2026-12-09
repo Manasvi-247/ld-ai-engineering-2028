@@ -19,7 +19,7 @@
 | 03 | [**Career Research Assistant**](03-career-research/) | Medium | Tavily search agent | `POST /career/analyze` |
 | 04 | [**University Helpdesk Agent**](04-university-helpdesk/) | Medium | Custom tool | `POST /helpdesk/chat` |
 | 05 | [**Smart Expense Assistant**](05-expense-assistant/) | Medium–Hard | Multiple custom tools | `POST /expenses/chat` |
-| 06 | Shopping Advisor | Hard | Internal + external tools | `POST /shopping/chat` |
+| 06 | [**Shopping Advisor**](06-shopping-advisor/) | Hard | Internal + external tools | `POST /shopping/chat` |
 
 ## How the week builds up
 

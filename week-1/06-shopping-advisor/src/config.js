@@ -1,0 +1,65 @@
+import "dotenv/config";
+
+const DEFAULT_PORT = 3006;
+/** Long enough for a comparison: store lookups, up to two web searches and the answer. */
+const DEFAULT_REQUEST_TIMEOUT_MS = 60_000;
+
+/**
+ * Temperature 0 keeps answers as close to the tool results as possible.
+ * It reduces variation but does not make answers fully deterministic.
+ */
+const MODEL_TEMPERATURE = 0;
+
+function requireEnv(env, name) {
+  const value = env[name]?.trim();
+  if (!value) {
+    throw new Error(
+      `Missing required environment variable ${name}. Copy .env.example to .env and set it.`,
+    );
+  }
+  return value;
+}
+
+/** Parses an optional positive integer variable, falling back to a default when unset. */
+function optionalInteger(env, name, { fallback, min, max }) {
+  const raw = env[name];
+  if (raw === undefined || raw.trim() === "") {
+    return fallback;
+  }
+  const value = Number(raw);
+  if (!Number.isInteger(value) || value < min || value > max) {
+    throw new Error(`${name} must be an integer between ${min} and ${max}.`);
+  }
+  return value;
+}
+
+/**
+ * Builds the application config from an environment object.
+ * Kept pure (no process access) so it can be unit tested.
+ * Error messages name the variable but never include its value.
+ */
+export function loadConfig(env) {
+  return Object.freeze({
+    geminiApiKey: requireEnv(env, "GEMINI_API_KEY"),
+    model: requireEnv(env, "GEMINI_MODEL"),
+    tavilyApiKey: requireEnv(env, "TAVILY_API_KEY"),
+    port: optionalInteger(env, "PORT", { fallback: DEFAULT_PORT, min: 1, max: 65535 }),
+    requestTimeoutMs: optionalInteger(env, "REQUEST_TIMEOUT_MS", {
+      fallback: DEFAULT_REQUEST_TIMEOUT_MS,
+      min: 1000,
+      max: 300_000,
+    }),
+    temperature: MODEL_TEMPERATURE,
+  });
+}
+
+function loadConfigOrExit() {
+  try {
+    return loadConfig(process.env);
+  } catch (error) {
+    console.error(`Configuration error: ${error.message}`);
+    process.exit(1);
+  }
+}
+
+export const config = loadConfigOrExit();
