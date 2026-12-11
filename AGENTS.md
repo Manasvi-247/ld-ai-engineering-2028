@@ -70,8 +70,9 @@ files.
 - **Search:** `@langchain/tavily` (`TavilySearch`) only where the assignment calls for it
   (03, 06). Never in 04 or 05.
 - Match the library versions used in class (see the course repo's `agents/package.json`).
-- **Not allowed** unless a future assignment asks for it: frontend, database, RAG,
-  embeddings, persistent memory, LangGraph.
+- **Week 1:** no frontend, database, RAG, embeddings, persistent memory or LangGraph.
+- **Week 2 onward:** React frontends and MongoDB are required; see section 10. RAG,
+  embeddings, LangGraph and agent memory stay out unless an assignment asks for them.
 
 ---
 
@@ -190,3 +191,82 @@ is added or completed.
 - [ ] `.env.example`, `README.md` and screenshots present; no secrets anywhere.
 - [ ] Week index and root README updated.
 - [ ] Commits follow section 8.
+
+---
+
+## 10. Week 2 onward: full-stack (MERN) assignments
+
+Sections 1–9 still apply. Where they conflict with this section (layout, response shape),
+this section wins for Week 2 and later.
+
+### Layout
+
+```
+week-<n>/<NN>-<name>/
+├── README.md
+├── client/                 # React + Vite
+│   ├── package.json
+│   └── src/
+│       ├── theme.js        # the only place colours are defined
+│       ├── services/api.js
+│       ├── pages/
+│       └── components/
+├── server/                 # Express + Mongoose + LangChain
+│   ├── package.json
+│   ├── .env.example
+│   ├── index.js
+│   ├── config/  models/  controllers/  routes/  services/  prompts/
+│   ├── scripts/seed.js     # synthetic data only
+│   └── test/
+├── screenshots/
+└── media/demo.mp4
+```
+
+- An assignment that extends a course project (e.g. StudyPilot) starts from a copy of that
+  project's code in its own folder and changes it there.
+- Keep model configuration, prompts, services, controllers and models in separate files.
+
+### API and data rules
+
+- Follow each assignment's contract exactly. Error status codes: `400` malformed input,
+  `404` missing record, `409` stale or repeated state change, `502` model failure or empty
+  output, `500` database error. Error bodies are `{ "error": "<clear message>" }`.
+- Check IDs, record existence, dates and state transitions **before** calling the model.
+- Fetch facts (hours, deadlines, rubrics, profiles) from MongoDB; never trust the client's copy.
+- Save AI output only after it is non-empty and valid. A failed model call writes nothing.
+- Treat database fields and user submissions as untrusted data inside prompts.
+
+### MongoDB
+
+- MongoDB Atlas, connection string from `MONGO_URI` in `server/.env` (git-ignored).
+- Each assignment uses its **own database name** (e.g. `ld-w2-01-study-plan`).
+- `.env.example` shows `MONGO_URI=mongodb+srv://<user>:<password>@<cluster-host>/<db-name>`.
+- Never print, log, commit or screenshot the connection string or password.
+
+### UI rules
+
+- **Stack:** React + Vite, **Ant Design** components (current major from npm), and
+  **`@phosphor-icons/react`** for every icon. No other UI kit, no Tailwind, no emoji in the UI.
+- **Light mode only.** No dark mode.
+- **Theme:** one `client/src/theme.js` per assignment, passed to antd's `ConfigProvider`
+  (`theme={{ token, components }}`). The colour scheme can change from one assignment to the
+  next, so it is defined only there. Components never hard-code colours; they read antd tokens
+  or values exported from `theme.js`.
+- **Colour use:** one accent colour for primary actions; semantic colours for success,
+  warning, error and info; text on a tinted background uses a darker shade of the same hue.
+- **Type and shape:** a deliberate sans-serif for the interface and a monospace for raw AI text;
+  flat cards with hairline borders, modest radius, no heavy shadows.
+- **Every screen:** loading, empty and error states; buttons disabled while a request runs;
+  server error messages shown in an antd `Alert`; AI output visually distinct from app text and
+  marked with a status tag (Preview / Draft / Saved / Approved). Structured AI output (e.g. a
+  day-wise plan) is parsed in code and shown as rows; the raw text stays available in a mono block.
+- **Banned:** gradients, glow or glass effects, sparkle icons, emoji, more than one primary
+  button per view.
+
+### Evidence (README and recordings)
+
+- README explains **what the model does vs what JavaScript and MongoDB enforce**.
+- At least five tested scenarios including negative cases, with screenshots.
+- Proof of model invocation (server log) and MongoDB persistence (document counts before and
+  after, or the saved record), with no secrets visible.
+- `media/demo.mp4`: browser UI and server log side by side, recorded live.
