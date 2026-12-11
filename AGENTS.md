@@ -247,7 +247,8 @@ week-<n>/<NN>-<name>/
 
 - **Stack:** React + Vite, **Ant Design** components (current major from npm), and
   **`@phosphor-icons/react`** for every icon. No other UI kit, no Tailwind, no emoji in the UI.
-- **Light mode only.** No dark mode.
+- **Light mode by default.** Add dark mode only when an assignment's design calls for it; then
+  both modes get their own tokens in `theme.js` and every text/tag pair meets WCAG AA contrast.
 - **Theme:** one `client/src/theme.js` per assignment, passed to antd's `ConfigProvider`
   (`theme={{ token, components }}`). The colour scheme can change from one assignment to the
   next, so it is defined only there. Components never hard-code colours; they read antd tokens
@@ -265,6 +266,8 @@ week-<n>/<NN>-<name>/
 
 ### Evidence (README and recordings)
 
+- README opens with a **Screens** gallery near the top: browser-only screenshots of the main
+  screens (no terminal), so the UI is visible at a glance.
 - README explains **what the model does vs what JavaScript and MongoDB enforce**.
 - At least five tested scenarios including negative cases, with screenshots.
 - Proof of model invocation (server log) and MongoDB persistence (document counts before and
