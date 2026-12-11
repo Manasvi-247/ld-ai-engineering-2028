@@ -43,14 +43,14 @@ React + Express + MongoDB apps where the model suggests and the application enfo
 | 02 | [**AI Interview Preparation Workspace**](week-2/02-interview-prep/) | Saves interview profiles, generates question sets, evaluates answers and keeps feedback history | Multiple AI services, saved context |
 | 03 | AI Project Submission Review Dashboard | Drafts rubric-based reviews of submissions that an instructor edits and approves | Rubric-grounded generation, human approval |
 
-### Week 3: Conversation memory
+### [Week 3: Conversation memory](week-3/README.md)
 
 Stateless models made conversational: conversation IDs, chat history and persistent memory.
 
 | # | Assignment | What it does | Concept |
 | :-: | --- | --- | --- |
-| 01 | Memory-Enabled Tutor | A tutor that remembers the conversation so far | Stateless LLMs, in-memory history |
-| 02 | Multi-Chat Frontend | Several separate chats side by side in React | Conversation IDs, React chat state |
+| 01 | [**Memory-Enabled Tutor**](week-3/01-memory-tutor/) | A tutor API that remembers each conversation, built stateless → shared array → Map, with a token budget and rolling summary | Stateless LLMs, in-memory history |
+| 02 | [**Multi-Chat Tutor UI**](week-3/02-multi-chat-ui/) | Separate React chats, each with its own conversation ID, on the 01 tutor backend | Conversation IDs, React chat state |
 | 03 | Persistent Conversation Memory | Chat history that survives a server restart | MongoDB-backed memory |
 
 > [!TIP]
