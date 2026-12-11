@@ -1,0 +1,77 @@
+/* Layout only. Colours come from src/theme.js through antd tokens and inline styles. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Planner sheet: Day | Hours | Activities, stacked on narrow screens. */
+.sheet-row {
+  display: grid;
+  grid-template-columns: minmax(132px, 168px) 104px minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px 16px;
+  align-items: start;
+}
+
+.sheet-item {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: baseline;
+}
+
+@media (max-width: 640px) {
+  .sheet-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .sheet-item {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .sheet-head {
+    display: none;
+  }
+}
+
+/* Rows that act as links (dashboard). Colours arrive as CSS variables from theme.js. */
+.clickable-row {
+  cursor: pointer;
+  border-radius: 6px;
+  outline: none;
+}
+
+.clickable-row:hover {
+  background: var(--row-hover);
+}
+
+.clickable-row:focus-visible {
+  box-shadow: 0 0 0 2px var(--focus-ring);
+}
