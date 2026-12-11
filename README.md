@@ -40,7 +40,7 @@ React + Express + MongoDB apps where the model suggests and the application enfo
 | # | Assignment | What it does | Concept |
 | :-: | --- | --- | --- |
 | 01 | [**Personalized Study Plan Generator**](week-2/01-personalized-study-plan/) | Previews a day-wise AI study plan from a saved goal; saves it only after the student approves | Dynamic prompts, preview → confirm, MongoDB persistence |
-| 02 | AI Interview Preparation Workspace | Saves interview profiles, generates question sets, evaluates answers and keeps feedback history | Multiple AI services, saved context |
+| 02 | [**AI Interview Preparation Workspace**](week-2/02-interview-prep/) | Saves interview profiles, generates question sets, evaluates answers and keeps feedback history | Multiple AI services, saved context |
 | 03 | AI Project Submission Review Dashboard | Drafts rubric-based reviews of submissions that an instructor edits and approves | Rubric-grounded generation, human approval |
 
 ### Week 3: Conversation memory
@@ -119,11 +119,12 @@ npm run dev                         # UI on http://localhost:5173
 │   └── 06-shopping-advisor/
 └── week-2/                            # MERN apps
     ├── README.md
-    └── 01-personalized-study-plan/
-        ├── client/                    # React + Vite + Ant Design
-        ├── server/                    # Express + Mongoose + LangChain, tests, seed script
-        ├── screenshots/
-        └── media/demo.mp4
+    ├── 01-personalized-study-plan/
+    │   ├── client/                    # React + Vite + Ant Design
+    │   ├── server/                    # Express + Mongoose + LangChain, tests, seed script
+    │   ├── screenshots/
+    │   └── media/demo.mp4
+    └── 02-interview-prep/             # same structure
 ```
 
 <details>
