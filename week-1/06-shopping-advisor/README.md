@@ -418,22 +418,279 @@ curl -s -X POST http://localhost:3006/shopping/chat \
 
 | # | Scenario | Prompt | Expected | Result | |
 | :-: | --- | --- | --- | --- | :-: |
-| 1 | Store price | `What is the price of the MacBook Air?` | Internal lookup: INR 90,000 | _pending live run_ | [📷](screenshots/01-macbook-price.png) |
-| 2 | Budget filter (inclusive) | `Which laptops are under or equal to INR 60,000?` | Lenovo, ASUS and Dell; stock disclosed | _pending live run_ | [📷](screenshots/02-laptops-under-60000.png) |
-| 3 | Availability | `Is the Dell Inspiron available?` | Out of stock | _pending live run_ | [📷](screenshots/03-dell-stock.png) |
-| 4 | Budget + RAM + stock | `Recommend an available laptop with 16GB RAM within INR 60,000.` | ASUS Vivobook | _pending live run_ | [📷](screenshots/04-recommend-16gb.png) |
-| 5 | Online comparison | `Compare the ASUS Vivobook price with online prices.` | Internal tool and Tavily; real links; model uncertainty disclosed | _pending live run_ | [📷](screenshots/05-compare-online.png) |
-| 6 | Multi-tool budget | `I need a laptop and accessories within INR 60,000. What should I buy?` | Multiple lookups; budget-aware suggestion | _pending live run_ | [📷](screenshots/06-laptop-and-accessories.png) |
-| 7 | General question | `What is an operating system?` | Direct answer, no tool | _pending live run_ | [📷](screenshots/07-general-question.png) |
-| 8 | **Bonus:** bundle | `What would an ASUS Vivobook, a Logitech Mouse and a Mechanical Keyboard cost together? My budget is INR 60,000.` | INR 60,000; fits the budget exactly | _pending live run_ | [📷](screenshots/08-bundle-bonus.png) |
-| 9 | Alias | `Is the mac air in stock?` | MacBook Air, in stock (alias matched in code) | _pending live run_ | [📷](screenshots/09-alias-mac-air.png) |
-| 10 | Empty prompt | `""` | `400` | _pending live run_ | [📷](screenshots/10-empty-prompt.png) |
-| 11 | Search failure (`npm run start:search-fail`) | `Compare the ASUS Vivobook price with online prices.` | Search failure disclosed; store price only | _pending live run_ | [📷](screenshots/11-search-failure.png) |
-| 12 | `prompt` not a string | `{"prompt":{"maxPrice":60000}}` | `400` | _pending live run_ | [📷](screenshots/12-invalid-type.png) |
+| 1 | Store price | `What is the price of the MacBook Air?` | Internal lookup: INR 90,000 | ✅ 200 · `search_product` · INR 90,000 · no web search | [📷](screenshots/01-macbook-price.png) |
+| 2 | Budget filter (inclusive) | `Which laptops are under or equal to INR 60,000?` | Lenovo, ASUS and Dell; stock disclosed | ✅ 200 · `filter_products {maxPrice: 60000}` · Lenovo, ASUS, **Dell (out of stock)** | [📷](screenshots/02-laptops-under-60000.png) |
+| 3 | Availability | `Is the Dell Inspiron available?` | Out of stock | ✅ 200 · `check_stock` · "out of stock and cannot be purchased right now" | [📷](screenshots/03-dell-stock.png) |
+| 4 | Budget + RAM + stock | `Recommend an available laptop with 16GB RAM within INR 60,000.` | ASUS Vivobook | ✅ 200 · `filter_products {16GB, ≤60000}` · ASUS Vivobook in stock; Dell listed as out of stock (see note) | [📷](screenshots/04-recommend-16gb.png) |
+| 5 | Online comparison | `Compare the ASUS Vivobook price with online prices.` | Internal tool and Tavily; real links; model uncertainty disclosed | ✅ 200 · `search_product` + **Tavily** · store INR 55,000 vs Flipkart listings with link; configuration caveat · 1/1 link verified | [📷](screenshots/05-compare-online.png) |
+| 6 | Multi-tool budget | `I need a laptop and accessories within INR 60,000. What should I buy?` | Multiple lookups; budget-aware suggestion | ✅ 200 · 2× `filter_products` + 3× `calculate_bundle` · ASUS + Mouse = INR 56,500 fits; Dell flagged out of stock · 8/8 prices verified | [📷](screenshots/06-laptop-and-accessories.png) |
+| 7 | General question | `What is an operating system?` | Direct answer, no tool | ✅ 200 · **0 tool calls** · direct answer | [📷](screenshots/07-general-question.png) |
+| 8 | **Bonus:** bundle | `What would an ASUS Vivobook, a Logitech Mouse and a Mechanical Keyboard cost together? My budget is INR 60,000.` | INR 60,000; fits the budget exactly | ✅ 200 · `calculate_bundle` · **INR 60,000, fits exactly** | [📷](screenshots/08-bundle-bonus.png) |
+| 9 | Alias | `Is the mac air in stock?` | MacBook Air, in stock (alias matched in code) | ✅ 200 · `check_stock {MacBook Air}` · in stock | [📷](screenshots/09-alias-mac-air.png) |
+| 10 | Empty prompt | `""` | `400` | ✅ 400 `"prompt" must not be empty or whitespace only.` | [📷](screenshots/10-empty-prompt.png) |
+| 11 | Search failure (`npm run start:search-fail`) | `Compare the ASUS Vivobook price with online prices.` | Search failure disclosed; store price only | ✅ 200 · Tavily `HTTP 401` · **"Search status" disclosure**, store price only | [📷](screenshots/11-search-failure.png) |
+| 12 | `prompt` not a string | `{"prompt":{"maxPrice":60000}}` | `400` | ✅ 400 `"prompt" must be a string.` | [📷](screenshots/12-invalid-type.png) |
 
 Cases 1–7 are the acceptance tests from the brief; 8 is the bonus; 9 is a wording variation; 10 and 12 are validation; 11 is the search-failure path. The same twelve cases are in `scripts/demo.sh` and the [Postman collection](postman/06-shopping-advisor.postman_collection.json) (case 11 needs the server started with `npm run start:search-fail`).
 
-<!-- CASES -->
+> [!NOTE]
+> Live run: `gemini-3.5-flash-lite` + Tavily, one request at a time. Each screenshot shows the **server's live trace on the left** (every tool call and every `[guard]` result) and the **response on the right**. All answers passed the price, stock and URL guards on the first try. Web search ran only for the comparison cases (5 and 11).
+>
+> **Case 4:** the recommendation (ASUS Vivobook) is correct and the Dell is clearly marked out of stock, but the reply is a two-line list rather than an explicit "buy this" sentence. That is wording, not a wrong fact.
+
+<details>
+<summary><b>1. Price of the MacBook Air</b> · HTTP 200</summary>
+
+**Request**
+
+```json
+{
+  "prompt": "What is the price of the MacBook Air?"
+}
+```
+
+**Response** (`200`)
+
+```json
+{
+  "response": "The MacBook Air is priced at INR 90,000."
+}
+```
+
+</details>
+
+<details>
+<summary><b>2. Laptops under or equal to INR 60,000</b> · HTTP 200</summary>
+
+**Request**
+
+```json
+{
+  "prompt": "Which laptops are under or equal to INR 60,000?"
+}
+```
+
+**Response** (`200`)
+
+```json
+{
+  "response": "- Lenovo IdeaPad: INR 45,000 (8GB RAM, in stock)\n- ASUS Vivobook: INR 55,000 (16GB RAM, in stock)\n- Dell Inspiron: INR 60,000 (16GB RAM, out of stock)"
+}
+```
+
+</details>
+
+<details>
+<summary><b>3. Is the Dell Inspiron available?</b> · HTTP 200</summary>
+
+**Request**
+
+```json
+{
+  "prompt": "Is the Dell Inspiron available?"
+}
+```
+
+**Response** (`200`)
+
+```json
+{
+  "response": "The Dell Inspiron is out of stock and cannot be purchased right now."
+}
+```
+
+</details>
+
+<details>
+<summary><b>4. Available 16GB laptop within INR 60,000</b> · HTTP 200</summary>
+
+**Request**
+
+```json
+{
+  "prompt": "Recommend an available laptop with 16GB RAM within INR 60,000."
+}
+```
+
+**Response** (`200`)
+
+```json
+{
+  "response": "- ASUS Vivobook: INR 55,000, 16GB RAM, in stock.\n- Dell Inspiron: INR 60,000, 16GB RAM, out of stock."
+}
+```
+
+</details>
+
+<details>
+<summary><b>5. Compare with online prices (store tool + Tavily)</b> · HTTP 200</summary>
+
+**Request**
+
+```json
+{
+  "prompt": "Compare the ASUS Vivobook price with online prices."
+}
+```
+
+**Response** (`200`)
+
+```json
+{
+  "response": "The store offers the ASUS Vivobook for INR 55,000, and it is currently in stock. \n\nOnline listings on platforms like Flipkart show various ASUS Vivobook models ranging from INR 45,490 to over INR 76,000 depending on the configuration and offers (https://www.flipkart.com/asus-vivobook-15-intel-core-i5-13th-gen-16-gb-512-gb-ssd-windows-11-home-x1502va-bq836ws-thin-light-laptop/p/itmbff9ba63079b7). Because online listings vary in processor, generation, and features, these comparisons may not be exact like-for-like configurations."
+}
+```
+
+</details>
+
+<details>
+<summary><b>6. Laptop and accessories within INR 60,000</b> · HTTP 200</summary>
+
+**Request**
+
+```json
+{
+  "prompt": "I need a laptop and accessories within INR 60,000. What should I buy?"
+}
+```
+
+**Response** (`200`)
+
+```json
+{
+  "response": "You can get the ASUS Vivobook (INR 55,000) with the Logitech Mouse (INR 1,500) for a total of INR 56,500, which fits your INR 60,000 budget. Alternatively, the Lenovo IdeaPad (INR 45,000) paired with either the Logitech Mouse (INR 1,500) or Mechanical Keyboard (INR 3,500) is also well within budget. The Dell Inspiron is priced at INR 60,000 but is currently out of stock."
+}
+```
+
+</details>
+
+<details>
+<summary><b>7. General question (no tool)</b> · HTTP 200</summary>
+
+**Request**
+
+```json
+{
+  "prompt": "What is an operating system?"
+}
+```
+
+**Response** (`200`)
+
+```json
+{
+  "response": "An operating system is the core software that manages a computer's hardware and software resources, providing common services for computer programs. It acts as an intermediary between users and the computer hardware, handling tasks like memory management, process scheduling, and peripheral control. Common examples include Microsoft Windows, macOS, Linux, Android, and iOS."
+}
+```
+
+</details>
+
+<details>
+<summary><b>8. Bonus: bundle price and budget</b> · HTTP 200</summary>
+
+**Request**
+
+```json
+{
+  "prompt": "What would an ASUS Vivobook, a Logitech Mouse and a Mechanical Keyboard cost together? My budget is INR 60,000."
+}
+```
+
+**Response** (`200`)
+
+```json
+{
+  "response": "An ASUS Vivobook, a Logitech Mouse, and a Mechanical Keyboard cost INR 60,000 together, which fits your budget of INR 60,000 exactly."
+}
+```
+
+</details>
+
+<details>
+<summary><b>9. Alias: mac air</b> · HTTP 200</summary>
+
+**Request**
+
+```json
+{
+  "prompt": "Is the mac air in stock?"
+}
+```
+
+**Response** (`200`)
+
+```json
+{
+  "response": "Yes, the MacBook Air is in stock."
+}
+```
+
+</details>
+
+<details>
+<summary><b>10. Empty prompt</b> · HTTP 400</summary>
+
+**Request**
+
+```json
+{
+  "prompt": ""
+}
+```
+
+**Response** (`400`)
+
+```json
+{
+  "error": "\"prompt\" must not be empty or whitespace only."
+}
+```
+
+</details>
+
+<details>
+<summary><b>12. prompt is not a string</b> · HTTP 400</summary>
+
+**Request**
+
+```json
+{
+  "prompt": {
+    "maxPrice": 60000
+  }
+}
+```
+
+**Response** (`400`)
+
+```json
+{
+  "error": "\"prompt\" must be a string."
+}
+```
+
+</details>
+
+<details>
+<summary><b>11. Search failure (server started with npm run start:search-fail)</b> · HTTP 200</summary>
+
+**Request**
+
+```json
+{
+  "prompt": "Compare the ASUS Vivobook price with online prices."
+}
+```
+
+**Response** (`200`)
+
+```json
+{
+  "response": "Search status: the web search failed or returned no results for this request, so no external prices could be checked. Store prices and stock come from the store catalogue.\n\nThe ASUS Vivobook is available in our store for INR 55,000. I could not find external online prices due to a search service error."
+}
+```
+
+</details>
 
 ---
 
@@ -467,7 +724,7 @@ The brief's official bonus: *"Implement a tool that calculates the combined pric
 - [x] `POST /shopping/chat` returns `{ response }`; `400` before any model call; generic `502`
 - [x] **Bonus:** `calculate_bundle` with quantities, stock check and inclusive budget check
 - [x] `.env.example`, README, demo script, Postman collection and `try:tools` script
-- [ ] Live run with screenshots and terminal logs showing tool execution
+- [x] Live run with screenshots and terminal logs showing tool execution
 
 ---
 

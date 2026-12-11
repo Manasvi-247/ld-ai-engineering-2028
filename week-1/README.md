@@ -117,6 +117,21 @@ One agent with four calculation tools (total, by category, breakdown, budget sta
 
 </td>
 </tr>
+<tr>
+<td colspan="2" valign="top">
+
+### 06 · Shopping Advisor
+
+One agent with three store tools (search, filter, stock) and Tavily web search. It picks the store catalogue for store facts and the web only when you ask for a comparison.
+
+- Filtering is done in code: `maxPrice` includes the limit, and RAM is parsed from text such as "16GB"
+- Out-of-stock products are never offered as buyable (checked in code); store prices and web prices are kept separate, with real links
+- **Bonus:** `calculate_bundle` adds up several products in code and checks them against a budget (ASUS + mouse + keyboard = INR 60,000, exactly on budget) · [🎬 demo video](06-shopping-advisor/media/demo.mp4)
+
+[Read more →](06-shopping-advisor/)
+
+</td>
+</tr>
 </table>
 
 ## Shared rules for the week
