@@ -11,7 +11,7 @@
 ![LangChain](https://img.shields.io/badge/LangChain-ChatGoogle-1C3C3C?logo=langchain&logoColor=white)
 ![Tests](https://img.shields.io/badge/offline%20tests-112%20passing-2ea44f)
 
-[Demo video](#demo-video) · [Try it](#try-it) · [How it works](#how-it-works) · [Model vs code](#what-the-model-does-vs-what-code-and-mongodb-enforce) · [API](#api-reference) · [Date rules](#date-rules) · [UI](#the-ui) · [Live results](#live-results) · [Bonus](#bonus-duplicate-confirmation-prevention) · [Brief](https://github.com/mrinal1224/L-D-AI-Engineering-2028-A/blob/main/assignments/week-2/01-personalized-study-plan.md)
+[Screens](#screens) · [Demo video](#demo-video) · [Try it](#try-it) · [How it works](#how-it-works) · [Model vs code](#what-the-model-does-vs-what-code-and-mongodb-enforce) · [API](#api-reference) · [Date rules](#date-rules) · [UI](#the-ui) · [Live results](#live-results) · [Bonus](#bonus-duplicate-confirmation-prevention) · [Brief](https://github.com/mrinal1224/L-D-AI-Engineering-2028-A/blob/main/assignments/week-2/01-personalized-study-plan.md)
 
 [← Week 2](../README.md)
 
@@ -44,6 +44,21 @@ draft  ──►  validate body ─► load goal ─► previewId seen? ─► g
 
 > [!NOTE]
 > Plans are written by the model, so the wording differs on every run. Check behaviour (days, dates, the hour budget, practice and revision), not exact phrasing.
+
+---
+
+## Screens
+
+<table>
+<tr>
+<td width="50%"><a href="screenshots/ui-dashboard.png"><img src="screenshots/ui-dashboard.png" alt="Dashboard with goal and plan counts, upcoming deadlines and recent plans"/></a><br/><b>Dashboard</b> · counts, upcoming deadlines, recent plans (rows open the plan)</td>
+<td width="50%"><a href="screenshots/ui-plans-preview.png"><img src="screenshots/ui-plans-preview.png" alt="Plans page previewing a five-day React plan as a planner sheet"/></a><br/><b>Plans · preview</b> · server-computed days and hours, AI draft as a planner sheet, nothing saved yet</td>
+</tr>
+<tr>
+<td width="50%"><a href="screenshots/ui-saved-plan-checklist.png"><img src="screenshots/ui-saved-plan-checklist.png" alt="Saved plan with day checkboxes and a 2 of 7 days done progress bar"/></a><br/><b>Plans · saved</b> · tick days complete; progress is saved to MongoDB</td>
+<td width="50%"><a href="screenshots/ui-goals.png"><img src="screenshots/ui-goals.png" alt="Goals page with the new-goal form and the goals table"/></a><br/><b>Goals</b> · create and edit goals; plans are always built from these saved details</td>
+</tr>
+</table>
 
 ---
 
