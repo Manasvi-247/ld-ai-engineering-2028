@@ -41,7 +41,7 @@ React + Express + MongoDB apps where the model suggests and the application enfo
 | :-: | --- | --- | --- |
 | 01 | [**Personalized Study Plan Generator**](week-2/01-personalized-study-plan/) | Previews a day-wise AI study plan from a saved goal; saves it only after the student approves | Dynamic prompts, preview → confirm, MongoDB persistence |
 | 02 | [**AI Interview Preparation Workspace**](week-2/02-interview-prep/) | Saves interview profiles, generates question sets, evaluates answers and keeps feedback history | Multiple AI services, saved context |
-| 03 | AI Project Submission Review Dashboard | Drafts rubric-based reviews of submissions that an instructor edits and approves | Rubric-grounded generation, human approval |
+| 03 | [**AI Project Submission Review Dashboard**](week-2/03-project-review/) | Drafts rubric-based reviews of submissions that an instructor edits and approves | Rubric-grounded generation, fixed schema, human approval |
 
 ### [Week 3: Conversation memory](week-3/README.md)
 

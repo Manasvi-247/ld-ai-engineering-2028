@@ -16,7 +16,7 @@
 | :-: | --- | :-: | --- | --- |
 | 01 | [**Personalized Study Plan Generator**](01-personalized-study-plan/) | Medium | Dynamic prompts, preview → confirm, MongoDB persistence | `POST /api/plans/preview` · `POST /api/plans/confirm` |
 | 02 | [**AI Interview Preparation Workspace**](02-interview-prep/) | Medium | Multiple AI services, saved context and feedback | `POST /api/practice/generate` · `POST /api/practice/review` |
-| 03 | AI Project Submission Review Dashboard | Medium–Hard | Rubric-grounded generation and human approval | `POST /api/submissions/:id/reviews` · `PATCH /api/reviews/:id/approve` |
+| 03 | [**AI Project Submission Review Dashboard**](03-project-review/) | Medium–Hard | Rubric-grounded generation and human approval | `POST /api/submissions/:id/reviews` · `PATCH /api/reviews/:id/approve` |
 
 ## How the week builds up
 
@@ -59,6 +59,23 @@ A practice workspace: saved interview profiles, generated question sets, answers
 - **Bonus:** Conceptual vs Coding rubric with distinct criteria · [🎬 demo video](02-interview-prep/media/demo.mp4)
 
 [Read more →](02-interview-prep/)
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+### 03 · AI Project Submission Review Dashboard
+
+Review Desk: an instructor saves an assignment rubric, adds a synthetic submission, gets a criterion-by-criterion AI draft, then edits and approves it before release.
+
+- The model must return a fixed JSON schema: one entry per rubric criterion with evidence level, verbatim quotes, missing evidence and suggestions; no grade fields
+- Every quote is checked word for word against the submission; unsupported criteria are forced to insufficient evidence
+- Claims of running code, passing tests or seeing a repository are rejected; one retry, then `502` with nothing saved
+- Draft and final feedback stay separate; approval is a confirmed human action, once (`409` on repeat, safe against double clicks)
+- **Bonus:** independent second drafts compared side by side, never overwriting the approved review · [🎬 demo video](03-project-review/media/demo.mp4)
+
+[Read more →](03-project-review/)
 
 </td>
 </tr>
