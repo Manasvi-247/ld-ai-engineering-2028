@@ -51,7 +51,7 @@ Stateless models made conversational: conversation IDs, chat history and persist
 | :-: | --- | --- | --- |
 | 01 | [**Memory-Enabled Tutor**](week-3/01-memory-tutor/) | A tutor API that remembers each conversation, built stateless → shared array → Map, with a token budget and rolling summary | Stateless LLMs, in-memory history |
 | 02 | [**Multi-Chat Tutor UI**](week-3/02-multi-chat-ui/) | Separate React chats, each with its own conversation ID, on the 01 tutor backend | Conversation IDs, React chat state |
-| 03 | Persistent Conversation Memory | Chat history that survives a server restart | MongoDB-backed memory |
+| 03 | [**Persistent Conversation History**](week-3/03-persistent-memory/) | Chat history in MongoDB that survives a server restart; the chat list reopens after a refresh | MongoDB-backed memory |
 
 > [!TIP]
 > Every assignment README links each test case to a screenshot of the live run. From Week 1 · 03 onward, `media/demo.mp4` is a screen recording of the whole run; Week 2 recordings show the real UI next to the server log, with captions naming each step.
@@ -157,11 +157,16 @@ Two screenshots from each assignment's live run. Click any image to open it full
 <td width="50%" valign="top"><a href="week-3/02-multi-chat-ui/screenshots/02-chat-a.png"><img src="week-3/02-multi-chat-ui/screenshots/02-chat-a.png" alt="Separate chats, each with its own conversation ID"/></a><br/><sub>Separate chats, each with its own conversation ID</sub></td>
 <td width="50%" valign="top"><a href="week-3/02-multi-chat-ui/screenshots/06-switch-blocked-while-pending.png"><img src="week-3/02-multi-chat-ui/screenshots/06-switch-blocked-while-pending.png" alt="Switching is blocked while a reply is pending"/></a><br/><sub>Switching is blocked while a reply is pending</sub></td>
 </tr>
+<tr>
+<td colspan="2"><a href="week-3/03-persistent-memory/"><b>03 · Persistent Conversation History</b></a></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="week-3/03-persistent-memory/screenshots/07-after-restart-recalls.png"><img src="week-3/03-persistent-memory/screenshots/07-after-restart-recalls.png" alt="After a real server restart the tutor still recalls JavaScript"/></a><br/><sub>After a real server restart the same chat still remembers</sub></td>
+<td width="50%" valign="top"><a href="week-3/03-persistent-memory/screenshots/10-after-refresh-reopened.png"><img src="week-3/03-persistent-memory/screenshots/10-after-refresh-reopened.png" alt="After a browser refresh the saved chat reopens"/></a><br/><sub>Bonus: after a browser refresh saved chats reopen</sub></td>
+</tr>
 </table>
 
 </details>
-
-> Week 3 · 03 (persistent memory) screenshots are added with its live run.
 
 ## Learning path
 
